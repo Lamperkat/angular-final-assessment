@@ -11,6 +11,7 @@ import { CartService } from '../../../services/cart-service';
 export class ProductCard {
   product = input.required<Product>();
   cartService = inject(CartService);
+  
 
   addToCart() {
     this.cartService.addToCart(this.product());
