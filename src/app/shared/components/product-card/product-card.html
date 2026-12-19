@@ -1,0 +1,27 @@
+<article class="product-card">
+  <div class="product-card__image">
+    <img
+      class="product-card__picture"
+      [src]="product().imageUrl"
+      [alt]="product().title"
+      width="240"
+      height="178"
+    />
+  </div>
+  <div class="product-card__body">
+    <p class="product-card__category">{{ product().category }}</p>
+    <h3 class="product-card__title">{{ product().title }}</h3>
+    <div class="product-card__bottom">
+      <strong class="product-card__price"
+        >{{ product().price }} ₸</strong
+      ><button
+        class="product-card__add"
+        type="button"
+        aria-label="Добавить товар в корзину"
+        (click)="addToCart()"
+      >
+        +
+      </button>
+    </div>
+  </div>
+</article>

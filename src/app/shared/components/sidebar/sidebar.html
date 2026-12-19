@@ -1,0 +1,69 @@
+<aside class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart__heading">
+    <h2 id="cart-title">Ваша корзина</h2>
+    <span>{{ cartService.getCount() }}</span>
+  </div>
+  <p class="cart__caption">Хороший выбор начинается здесь</p>
+
+  @if (cartService.items().length === 0) {
+    <div class="state">
+      <span class="state__icon">＋</span>
+      <h3>Здесь пока пусто</h3>
+      <p>Добавьте понравившуюся технику из каталога.</p>
+    </div>
+  } @else {
+    <div class="cart__items">
+      @for (item of cartService.items(); track item.product.id) {
+        <article class="cart__item">
+          <img
+            [src]="item.product.imageUrl"
+            [alt]="item.product.title"
+            width="62"
+            height="70"
+          />
+          <div class="cart__details">
+            <h3>{{ item.product.title }}</h3>
+            <p>{{ item.product.price }} ₸</p>
+            <div class="cart__actions">
+              <div class="cart__quantity">
+                <button
+                  type="button"
+                  [attr.aria-label]="'Уменьшить количество ' + item.product.title"
+                  (click)="cartService.decrease(item.product.id)"
+                >
+                  −
+                </button>
+                <span>{{ item.quantity }}</span>
+                <button
+                  type="button"
+                  [attr.aria-label]="'Увеличить количество ' + item.product.title"
+                  (click)="cartService.increase(item.product.id)"
+                >
+                  +
+                </button>
+              </div>
+              <button
+                type="button"
+                class="cart__remove"
+                [attr.aria-label]="'Удалить ' + item.product.title"
+                (click)="cartService.removeFromCart(item.product.id)"
+              >
+                Удалить
+              </button>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="cart__summary">
+      <div>
+        <span>Количество товаров</span>
+        <strong>{{ cartService.getCount() }} шт.</strong>
+      </div>
+      <div class="cart__total">
+        <span>Итого</span>
+        <strong>{{ cartService.getTotal() }} ₸</strong>
+      </div>
+    </div>
+  }
+</aside>

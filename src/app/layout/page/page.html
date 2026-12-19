@@ -1,0 +1,73 @@
+<main class="store">
+  <section class="store__intro">
+    <p class="eyebrow">ТЕХНИКА ДЛЯ ВАШЕГО РИТМА</p>
+    <h1>Большие идеи.<br />Отличная техника<span>.</span></h1>
+    <p class="store__subtitle">
+      Любимые устройства для работы, музыки и всего, что вдохновляет.
+    </p>
+    <span class="store__label">Коллекция / 2026</span>
+  </section>
+  <div class="store__layout">
+    <!-- Products -->
+    <section class="products" aria-labelledby="catalog-title">
+      <div class="products__heading">
+        <h2 id="catalog-title">Каталог товаров</h2>
+        <span>{{ visibleCount }} товаров</span>
+      </div>
+      <div class="products__filters">
+        <label class="products__search"
+          ><span class="sr-only">Поиск по названию</span
+          ><svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="6" />
+            <path d="m15 15 6 6" /></svg><input
+            type="search"
+            name="search"
+            placeholder="Найти своё устройство"
+            [(ngModel)]="searchQuery"
+          /></label><label
+          ><span class="sr-only">Категория</span
+          ><select name="category" [(ngModel)]="selectedCategory">
+            <option value="">Все категории</option>
+            <option value="Smartphones">Smartphones</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Headphones">Headphones</option>
+          </select></label>
+      </div>
+      @if (!catalogLoaded) {
+        <div class="state" role="status">
+          <span class="state__icon">◌</span>
+          <h3>Загружаем товары</h3>
+          <p>Ещё немного — и можно выбирать.</p>
+        </div>
+      }
+      <div class="products__grid">
+        <product-list
+          [query]="searchQuery"
+          [category]="selectedCategory"
+          (visibleCountChange)="onVisibleCountChange($event)"
+          (catalogLoaded)="onCatalogLoaded()"
+        ></product-list>
+      </div>
+      @if (hasNoResults) {
+        <div class="state">
+          <span class="state__icon">⌕</span>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуйте другое название или категорию.</p>
+        </div>
+      }
+    </section>
+   <sidebar></sidebar>
+  </div>
+  <footer class="store__footer">
+    <span>Tech Store © 2026</span
+    ><span>Учебный магазин · Angular practical exam</span>
+  </footer>
+</main>

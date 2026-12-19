@@ -1,1 +1,80 @@
+/* Base */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f8f9fc;
+  color: #292936;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid #aa9bf0;
+  outline-offset: 3px;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #6552df;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.state {
+  text-align: center;
+  padding: 48px 20px;
+  border: 1px dashed #dcd9e8;
+  border-radius: 16px;
+  background: white;
+}
+.state__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #f0edf9;
+  color: #6552df;
+  border-radius: 50%;
+  font-size: 26px;
+}
+.state h3 {
+  font-size: 18px;
+}
+.state p {
+  font-size: 13px;
+  color: #85828f;
+  line-height: 1.6;
+}
+.button {
+  border: 0;
+  background: #6552df;
+  color: white;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
 
